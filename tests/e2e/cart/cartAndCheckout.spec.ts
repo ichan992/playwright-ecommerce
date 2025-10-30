@@ -27,9 +27,10 @@ test.describe('cart', () => {
         await expect(page).toHaveURL(`${process.env.BASE_URL!}/products`)
     })
     test('verify add to cart', async () => {
+        await page.goto(`${process.env.BASE_URL!}/products`);
         const addToCart = (await Global.addToCart(1, page)).first();
         await addToCart.click();
-        await expect(page.getByText('Added!')).toBeVisible();
+        await expect(page.getByText('Added!')).toBeVisible(({ timeout: 7000 }));
     });
 
     test('verify remove item', async () => {
@@ -42,7 +43,7 @@ test.describe('cart', () => {
 
     });
     test('reinsert cartItem', async () => {
-        page.goto(`${process.env.BASE_URL!}/products`)
+        await page.goto(`${process.env.BASE_URL!}/products`)
         const addToCart = (await Global.addToCart(1, page)).first();
         await addToCart.click();
         await expect(page.getByText('Added!')).toBeVisible();

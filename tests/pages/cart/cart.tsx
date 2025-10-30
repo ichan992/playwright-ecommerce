@@ -1,6 +1,5 @@
 import { RegisterPage } from '@pages/register/RegisterPage'
 import { Locator, Page } from '@playwright/test'
-import { Global } from 'tests/helpers/global'
 import { AccountInformationType, AddressInformationType, generateRandomEmail } from 'tests/helpers/helpers'
 
 type informationType = {
